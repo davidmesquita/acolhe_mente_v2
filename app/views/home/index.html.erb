@@ -1,0 +1,17 @@
+<%= content_for :title, "AcolheMente — Acolhimento psicológico" %>
+
+<main class="home">
+  <header class="home__header">
+    <h1 class="home__title">AcolheMente</h1>
+    <p class="home__subtitle">Acolhimento psicológico acessível, sem custo para você.</p>
+  </header>
+
+  <%= render "shared/card", class: "home__card" do %>
+    <h2>Comece aqui</h2>
+    <p>Cadastre-se como paciente, profissional ou administrador e agende seu primeiro atendimento.</p>
+
+    <%= render "shared/button", label: "Criar conta", class: "btn--primary" do %>
+      Cadastre-se
+    <% end %>
+  <% end %>
+</main>

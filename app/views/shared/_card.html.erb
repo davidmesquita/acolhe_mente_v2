@@ -1,0 +1,4 @@
+<%# Card de conteúdo com borda e raio definidos nos tokens. %>
+<%= tag.div(class: ["card", local_assigns[:class]].compact.join(" ")) do %>
+  <%= yield %>
+<% end %>

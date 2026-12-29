@@ -1,0 +1,11 @@
+<%# Botão reutilizável. Mínimo 44px de altura (alvo de toque) e foco visível definido em tokens.css. %>
+<%
+  type = local_assigns.fetch(:type, :button)
+  content = local_assigns[:label]
+  content = capture { yield } if block_given? && content.nil?
+  extra_class = local_assigns[:class]
+  disabled = local_assigns[:disabled]
+%>
+<%= tag.button(type: type, class: ["btn", extra_class].compact.join(" "), disabled: disabled, data: local_assigns[:data]) do %>
+  <%= content %>
+<% end %>

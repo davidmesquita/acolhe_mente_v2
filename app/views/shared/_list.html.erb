@@ -1,0 +1,9 @@
+<%# Lista com divisórias entre itens. %>
+<% items = local_assigns.fetch(:items) %>
+<%= tag.ul(class: "list") do %>
+  <% items.each_with_index do |item, index| %>
+    <%= tag.li(class: "list__item#{" list__item--divider" if index < items.size - 1}") do %>
+      <%= item %>
+    <% end %>
+  <% end %>
+<% end %>

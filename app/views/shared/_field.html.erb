@@ -1,0 +1,17 @@
+<%# Campo de formulário com rótulo sempre visível. %>
+<%
+  label_text = local_assigns.fetch(:label)
+  name = local_assigns.fetch(:name)
+  field_type = local_assigns.fetch(:type, :text)
+  value = local_assigns[:value]
+  field_id = local_assigns[:id] || name
+  required = local_assigns[:required] || false
+  error = local_assigns[:error]
+%>
+<div class="field">
+  <%= tag.label(label_text, for: field_id, class: "field__label") %>
+  <%= tag.input(type: field_type, name: name, id: field_id, value: value, required: required, class: "field__input#{" field__input--error" if error}", aria: { invalid: error, describedby: error ? "#{field_id}-error" : nil }) %>
+  <% if error %>
+    <%= tag.span(error, id: "#{field_id}-error", class: "field__error") %>
+  <% end %>
+</div>

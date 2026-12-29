@@ -1,0 +1,8 @@
+<%# Aviso (sucesso, aviso, erro, informação) com região live para leitores de tela. %>
+<%
+  kind = local_assigns.fetch(:kind, :info)
+  message = local_assigns[:message]
+%>
+<%= tag.div(class: ["alert", "alert--#{kind}"].join(" "), role: "alert", aria: { live: "polite" }) do %>
+  <%= message %>
+<% end %>

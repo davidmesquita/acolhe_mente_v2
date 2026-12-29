@@ -1,0 +1,19 @@
+<%# Modal de confirmação usando o elemento dialog nativo. %>
+<%
+  dialog_id = local_assigns[:id] || "confirm-dialog"
+  title = local_assigns[:title] || "Confirmar"
+  confirm_label = local_assigns[:confirm_label] || "Confirmar"
+  open_label = local_assigns[:open_label] || "Abrir modal"
+%>
+<%= tag.button(open_label, class: "btn", data: { action: "open-dialog", dialog: dialog_id }) %>
+
+<dialog id="<%= dialog_id %>" class="modal" aria-modal="true" aria-labelledby="<%= dialog_id %>-title">
+  <div class="modal__content">
+    <h2 id="<%= dialog_id %>-title" class="modal__title"><%= title %></h2>
+    <%= local_assigns[:message] || yield %>
+  </div>
+  <div class="modal__actions">
+    <%= tag.button("Cancelar", class: "btn btn--outline", data: { action: "close-dialog" }) %>
+    <%= tag.button(confirm_label, class: "btn btn--primary", data: { confirm: true }) %>
+  </div>
+</dialog>
