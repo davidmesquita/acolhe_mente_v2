@@ -2,19 +2,19 @@ class ProfessionalsController < ApplicationController
   allow_unauthenticated_access only: %i[index show]
 
   def index
-    @professionals = User.professional.active.includes(photo_attachment: :blob)
+    @professionals = Professional.active.includes(photo_attachment: :blob, availabilities: [], appointments_as_professional: [])
 
     if params[:query].present?
-      @professionals = @professionals.where("users.name ILIKE ?", "%#{params[:query]}%")
+      @professionals = @professionals.where("lower(users.name) LIKE lower(?)", "%#{params[:query]}%")
     end
 
     if params[:approach].present?
-      @professionals = @professionals.where("users.approaches ILIKE ?", "%#{params[:approach]}%")
+      @professionals = @professionals.where("lower(users.approaches) LIKE lower(?)", "%#{params[:approach]}%")
     end
   end
 
   def show
-    @professional = User.professional.active.find(params[:id])
+    @professional = Professional.active.find(params[:id])
     @free_hours = @professional.free_hours
     @days = @free_hours.keys
   end

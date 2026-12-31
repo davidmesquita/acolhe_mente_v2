@@ -32,13 +32,13 @@
   <h2>Horários livres — próximos 3 dias</h2>
   <% @days.each do |day| %>
     <div class="card professional__day-card">
-      <h3><%= I18n.l(day, format: "%A, %d/%m/%Y") %></h3>
+      <h3><%= I18n.l(day, format: :long) %></h3>
       <div class="professional__slots">
         <% @free_hours[day].each do |slot| %>
           <%= button_tag slot.strftime("%H:%M"),
                          class: "btn btn--outline professional__slot",
                          disabled: true,
-                         aria-label: "Horário #{slot.strftime('%H:%M')} de #{I18n.l(day, format: '%A, %d de %B')}" %>
+                         "aria-label" => "Horário #{slot.strftime('%H:%M')} de #{I18n.l(day, format: :long)}" %>
         <% end %>
         <% if @free_hours[day].none? %>
           <p>Sem horários livres neste dia.</p>

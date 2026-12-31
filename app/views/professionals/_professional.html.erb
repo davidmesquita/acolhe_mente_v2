@@ -26,13 +26,13 @@
   <div class="professional__hours">
     <% professional.free_hours.each do |day, slots| %>
       <div class="professional__day">
-        <span class="professional__day-label"><%= I18n.l(day, format: "%A, %d/%m") %></span>
+        <span class="professional__day-label"><%= I18n.l(day, format: :long) %></span>
         <div class="professional__slots">
           <% slots.each do |slot| %>
             <%= button_tag slot.strftime("%H:%M"),
                            class: "btn btn--outline professional__slot",
                            disabled: true,
-                           aria-label: "Horário #{slot.strftime('%H:%M')} de #{I18n.l(day, format: '%A, %d de %B')}" %>
+                           "aria-label" => "Horário #{slot.strftime('%H:%M')} de #{I18n.l(day, format: :long)}" %>
           <% end %>
         </div>
       </div>
