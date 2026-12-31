@@ -66,4 +66,6 @@ group :test do
   # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
   gem "capybara"
   gem "selenium-webdriver"
+  # Automatically installs and keeps Chromedriver in sync with Chrome
+  gem "webdrivers", require: false
 end

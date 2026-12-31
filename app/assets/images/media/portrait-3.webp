@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <circle cx="200" cy="200" r="180" fill="#EAF0E1"/>
+  <circle cx="200" cy="150" r="55" fill="#D8DACE"/>
+  <ellipse cx="200" cy="220" rx="70" ry="50" fill="#FFFDF9"/>
+  <text x="200" y="330" font-family="Fraunces, serif" font-size="24" fill="#49573A" text-anchor="middle">Beatriz Fernandes</text>
+</svg>

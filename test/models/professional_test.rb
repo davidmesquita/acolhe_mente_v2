@@ -37,8 +37,6 @@ class ProfessionalTest < ActiveSupport::TestCase
     slots = @professional.free_hours(from: from)[from]
     times = slots.map { |s| s.strftime("%H:%M") }
 
-    debugger.pry
-
     assert_includes times, "09:00"
     assert_includes times, "09:30"
     refute_includes times, "10:00"

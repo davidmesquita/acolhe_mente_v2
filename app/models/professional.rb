@@ -17,15 +17,16 @@ class Professional < User
     booked = booked_ranges_on(day)
 
     slots.reject do |slot|
-      booked.any? { |range| range.cover?(slot) }
+      booked.any? { |range| range.begin <= slot && slot < range.end }
     end
   end
 
   def availability_slots_for(day)
     availabilities_for(day).flat_map do |a|
-      time = a.start_time
+      time = day.to_time.change(hour: a.start_time.hour, min: a.start_time.min)
+      end_time = day.to_time.change(hour: a.end_time.hour, min: a.end_time.min)
       slots = []
-      while time < a.end_time
+      while time < end_time
         slots << time
         time = time + 30.minutes
       end

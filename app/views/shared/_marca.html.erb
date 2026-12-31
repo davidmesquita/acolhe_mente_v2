@@ -1,0 +1,11 @@
+<%# Marca: "entre." em minúsculas, símbolo de broto branco dentro de círculo oliva e ponto terracota. %>
+<%= link_to root_path, class: "marca", aria: { label: "Entre, início" } do %>
+  <span class="marca__simbolo" aria-hidden="true">
+    <svg width="36" height="36" viewBox="0 0 36 36" role="img" aria-hidden="true">
+      <circle cx="18" cy="18" r="14" fill="<%= "#49573A" %>"/>
+      <path d="M18 10 q-2 0 -3 2 l-2 4 q0 2 2 4 l4 2 q2 0 4 -2 l2 -4 q0 -2 -2 -4 z" fill="#fff"/>
+      <circle cx="22" cy="22" r="2.5" fill="<%= "#986348" %>"/>
+    </svg>
+  </span>
+  <span class="marca__wordmark" aria-hidden="true">entre.</span>
+<% end %>

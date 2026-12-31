@@ -1,28 +1,33 @@
-<%# Catálogo de profissionais ativos. %>
-<%= provide :title, "Catálogo de profissionais" %>
+<%# Catálogo de profissionais — tela principal, primeiro contato. %>
+<%= provide :title, "Catálogo de profissionais — AcolheMente" %>
 
-<h1>Catálogo de profissionais</h1>
+<%= render "professionals/hero" %>
 
-<p id="professionals-loading" class="sr-only" aria-live="polite">Carregando profissionais…</p>
+<%= render "professionals/faixa_de_apoio" %>
 
-<%= form_with url: professionals_path, method: :get, data: { turbo_frame: "professionals" } do |form| %>
-  <div class="field" style="display: inline-block; margin-right: 0.75rem;">
-    <%= form.label :query, "Buscar por nome" %>
-    <%= form.text_field :query, value: params[:query], placeholder: "Nome" %>
+<div class="catalogo" style="max-width: 1280px; margin: var(--space-32) auto; padding: 0 var(--space-32);">
+  <div style="display: flex; flex-direction: column; gap: var(--space-28);">
+    <%= render "shared/titulo_de_pagina",
+      sobretitulo: "CATÁLOGO DE PROFISSIONAIS",
+      titulo: "Encontre seu profissional",
+      descricao: "Conheça os profissionais, entenda a abordagem de cada um e escolha um horário sem pressão." %>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-12);">
+      <span class="contador-resultados" role="status" aria-live="polite">
+        <%= pluralize(@total || 0, "profissional") %> encontrado<%= @total && @total != 1 ? "s" : nil %>
+      </span>
+    </div>
+
+    <%= render "professionals/filtros_do_catalogo",
+      query: params[:query],
+      approach: params[:approach],
+      total: @total || 0 %>
+
+    <div class="catalogo__grid" style="display: flex; flex-direction: column; gap: var(--space-16);">
+      <% profissionais_ficticios.each do |p| %>
+        <%= render "professionals/cartao_profissional", professional: p %>
+      <% end %>
+    </div>
   </div>
-  <div class="field" style="display: inline-block; margin-right: 0.75rem;">
-    <%= form.label :approach, "Abordagem" %>
-    <%= form.text_field :approach, value: params[:approach], placeholder: "Abordagem" %>
-  </div>
-  <%= button_tag "Buscar", type: :submit, class: "btn" %>
-<% end %>
+</div>
 
-<%= turbo_frame_tag "professionals" do %>
-  <% if @professionals.any? %>
-    <% @professionals.each do |professional| %>
-      <%= render "professionals/professional", professional: professional %>
-    <% end %>
-  <% else %>
-    <div class="alert">Nenhum profissional encontrado com esses filtros.</div>
-  <% end %>
-<% end %>

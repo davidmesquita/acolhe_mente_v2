@@ -1,0 +1,18 @@
+<%# Sobretítulo oliva, H1 em Fraunces e descrição em texto secundário. %>
+<%
+  sobretitulo = local_assigns[:sobretitulo] || ""
+  titulo = local_assigns[:titulo] || ""
+  descricao = local_assigns[:descricao] || ""
+%>
+<div class="titulo-de-pagina">
+  <% if sobretitulo.present? %>
+    <div class="titulo-de-pagina__sobretitulo">
+      <%= tag.span(class: "titulo-de-pagina__ponto", aria: { hidden: true }) %>
+      <%= sobretitulo %>
+    </div>
+  <% end %>
+  <h1 class="titulo-de-pagina__h1"><%= titulo %></h1>
+  <% if descricao.present? %>
+    <p class="titulo-de-pagina__descricao"><%= descricao %></p>
+  <% end %>
+</div>

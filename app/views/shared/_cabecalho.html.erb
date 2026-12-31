@@ -1,0 +1,9 @@
+<%# Cabeçalho com marca, navegação e CTA de cadastro. %>
+<nav class="cabecalho__navegacao" aria-label="Navegação principal">
+  <ul class="cabecalho__lista">
+    <li><%= link_to "Encontrar profissionais", root_path, class: "cabecalho__link", aria: { current: "page" } %></li>
+    <li><%= link_to "Minhas consultas", root_path, class: "cabecalho__link" %></li>
+    <li><%= link_to "Área profissional", root_path, class: "cabecalho__link" %></li>
+  </ul>
+  <%= render "shared/button", label: "Criar conta", class: "cabecalho__cta" %>
+</nav>
