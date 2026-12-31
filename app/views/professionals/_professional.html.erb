@@ -1,0 +1,45 @@
+<%# Card de um profissional do catálogo. %>
+<div class="card professional__card">
+  <div class="professional__header">
+    <% if professional.photo.attached? %>
+      <%= image_tag professional.photo, class: "professional__photo",
+                                        alt: "Foto de #{professional.name}" %>
+    <% else %>
+      <div class="professional__photo professional__photo--placeholder" aria-hidden="true"></div>
+    <% end %>
+    <div class="professional__info">
+      <h2 class="professional__name"><%= professional.name %></h2>
+      <p class="professional__crp"><%= professional.crp %></p>
+    </div>
+  </div>
+
+  <% if professional.approaches.present? %>
+    <p class="professional__label">Abordagens</p>
+    <p class="professional__approaches"><%= professional.approaches %></p>
+  <% end %>
+
+  <% if professional.bio.present? %>
+    <p class="professional__label">Apresentação</p>
+    <p class="professional__bio"><%= professional.bio %></p>
+  <% end %>
+
+  <div class="professional__hours">
+    <% professional.free_hours.each do |day, slots| %>
+      <div class="professional__day">
+        <span class="professional__day-label"><%= I18n.l(day, format: "%A, %d/%m") %></span>
+        <div class="professional__slots">
+          <% slots.each do |slot| %>
+            <%= button_tag slot.strftime("%H:%M"),
+                           class: "btn btn--outline professional__slot",
+                           disabled: true,
+                           aria-label: "Horário #{slot.strftime('%H:%M')} de #{I18n.l(day, format: '%A, %d de %B')}" %>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <%= link_to "Ver mais dias e sobre #{professional.name}",
+              professional_path(professional),
+              class: "btn professional__see-more" %>
+</div>

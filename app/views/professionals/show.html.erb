@@ -1,0 +1,49 @@
+<%# Página de um profissional com agenda expandida e "Sobre mim". %>
+<%= provide :title, @professional.name %>
+
+<%= turbo_frame_tag "professional" do %>
+  <div class="card professional__header-card">
+    <% if @professional.photo.attached? %>
+      <%= image_tag @professional.photo, class: "professional__photo professional__photo--large",
+                                         alt: "Foto de #{@professional.name}" %>
+    <% else %>
+      <div class="professional__photo professional__photo--placeholder professional__photo--large" aria-hidden="true"></div>
+    <% end %>
+    <div>
+      <h1><%= @professional.name %></h1>
+      <p class="professional__crp"><strong>CRP:</strong> <%= @professional.crp %></p>
+    </div>
+  </div>
+
+  <% if @professional.approaches.present? %>
+    <div class="card">
+      <p class="professional__label">Abordagens</p>
+      <p><%= @professional.approaches %></p>
+    </div>
+  <% end %>
+
+  <% if @professional.bio.present? %>
+    <div class="card">
+      <h2>Sobre mim</h2>
+      <p><%= @professional.bio %></p>
+    </div>
+  <% end %>
+
+  <h2>Horários livres — próximos 3 dias</h2>
+  <% @days.each do |day| %>
+    <div class="card professional__day-card">
+      <h3><%= I18n.l(day, format: "%A, %d/%m/%Y") %></h3>
+      <div class="professional__slots">
+        <% @free_hours[day].each do |slot| %>
+          <%= button_tag slot.strftime("%H:%M"),
+                         class: "btn btn--outline professional__slot",
+                         disabled: true,
+                         aria-label: "Horário #{slot.strftime('%H:%M')} de #{I18n.l(day, format: '%A, %d de %B')}" %>
+        <% end %>
+        <% if @free_hours[day].none? %>
+          <p>Sem horários livres neste dia.</p>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+<% end %>

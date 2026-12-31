@@ -1,0 +1,28 @@
+<%# Catálogo de profissionais ativos. %>
+<%= provide :title, "Catálogo de profissionais" %>
+
+<h1>Catálogo de profissionais</h1>
+
+<p id="professionals-loading" class="sr-only" aria-live="polite">Carregando profissionais…</p>
+
+<%= form_with url: professionals_path, method: :get, data: { turbo_frame: "professionals" } do |form| %>
+  <div class="field" style="display: inline-block; margin-right: 0.75rem;">
+    <%= form.label :query, "Buscar por nome" %>
+    <%= form.text_field :query, value: params[:query], placeholder: "Nome" %>
+  </div>
+  <div class="field" style="display: inline-block; margin-right: 0.75rem;">
+    <%= form.label :approach, "Abordagem" %>
+    <%= form.text_field :approach, value: params[:approach], placeholder: "Abordagem" %>
+  </div>
+  <%= button_tag "Buscar", type: :submit, class: "btn" %>
+<% end %>
+
+<%= turbo_frame_tag "professionals" do %>
+  <% if @professionals.any? %>
+    <% @professionals.each do |professional| %>
+      <%= render "professionals/professional", professional: professional %>
+    <% end %>
+  <% else %>
+    <div class="alert">Nenhum profissional encontrado com esses filtros.</div>
+  <% end %>
+<% end %>

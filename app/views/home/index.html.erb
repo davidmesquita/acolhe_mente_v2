@@ -14,4 +14,10 @@
       Cadastre-se
     <% end %>
   <% end %>
+
+  <%= render "shared/card", class: "home__card" do %>
+    <h2>Catálogo de profissionais</h2>
+    <p>Conheça nossos profissionais e escolha o melhor horário para você.</p>
+    <%= link_to "Ver profissionais", professionals_path, class: "btn" %>
+  <% end %>
 </main>

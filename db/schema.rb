@@ -10,7 +10,53 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_29_161526) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_29_161530) do
+  create_table "active_storage_attachments", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "record_type", null: false
+    t.integer "record_id", null: false
+    t.integer "blob_id", null: false
+    t.datetime "created_at", null: false
+    t.index ["blob_id"], name: "index_active_storage_attachments_on_blob_id"
+    t.index ["record_type", "record_id", "name", "blob_id"], name: "index_active_storage_attachments_uniqueness", unique: true
+  end
+
+  create_table "active_storage_blobs", force: :cascade do |t|
+    t.string "key", null: false
+    t.string "filename", null: false
+    t.string "content_type"
+    t.text "metadata"
+    t.string "service_name", null: false
+    t.bigint "byte_size", null: false
+    t.string "checksum"
+    t.datetime "created_at", null: false
+    t.index ["key"], name: "index_active_storage_blobs_on_key", unique: true
+  end
+
+  create_table "appointments", force: :cascade do |t|
+    t.integer "professional_id", null: false
+    t.integer "client_id", null: false
+    t.datetime "starts_at", null: false
+    t.datetime "ends_at", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["client_id"], name: "index_appointments_on_client_id"
+    t.index ["professional_id"], name: "index_appointments_on_professional_id"
+  end
+
+  create_table "availabilities", force: :cascade do |t|
+    t.integer "professional_id", null: false
+    t.integer "weekday"
+    t.date "date"
+    t.time "start_time", null: false
+    t.time "end_time", null: false
+    t.boolean "recurring", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["professional_id"], name: "index_availabilities_on_professional_id"
+    t.check_constraint "(weekday IS NOT NULL) OR (date IS NOT NULL)", name: "availability_weekday_or_date"
+  end
+
   create_table "sessions", force: :cascade do |t|
     t.integer "user_id", null: false
     t.string "ip_address"
@@ -26,8 +72,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_161526) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "role", default: 0, null: false
+    t.string "status", default: "active", null: false
+    t.string "crp"
+    t.text "approaches"
+    t.text "bio"
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
   end
 
+  add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "appointments", "users", column: "client_id"
+  add_foreign_key "appointments", "users", column: "professional_id"
+  add_foreign_key "availabilities", "users", column: "professional_id"
   add_foreign_key "sessions", "users"
 end
