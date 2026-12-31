@@ -1,0 +1,38 @@
+<%# Agenda pública: título com calendário, preço por sessão, grade de 3 dias futuros. %>
+<%
+  professional = local_assigns[:professional]
+  preco = local_assigns[:preco] || "R$ 150 / sessão"
+  dias = local_assigns[:dias] || []
+  horario_id = local_assigns[:horario_id] || "agenda-#{object_id}"
+  ver_mais_texto = local_assigns[:ver_mais_texto] || "Ver mais dias"
+  ver_menos_texto = local_assigns[:ver_menos_texto] || "Mostrar menos dias"
+  tem_mais = local_assigns[:tem_mais] || false
+%>
+<section class="agenda-de-disponibilidade" id="<%= horario_id %>" aria-labelledby="<%= horario_id %>-titulo">
+  <div class="agenda__linha-inicial">
+    <h3 class="agenda__titulo" id="<%= horario_id %>-titulo">
+      <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" class="agenda__icone"><rect width="18" height="18" x="3" y="4" fill="none" stroke="<%= "#49573A" %>" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6" stroke="<%= "#49573A" %>" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="2" x2="8" y2="6" stroke="<%= "#49573A" %>" stroke-width="2" stroke-linecap="round"/><line x1="3" y1="10" x2="21" y2="10" stroke="<%= "#49573A" %>" stroke-width="2" stroke-linecap="round"/></svg>
+      Horários disponíveis
+    </h3>
+    <span class="agenda__preco"><%= preco %></span>
+  </div>
+  <div class="agenda__grade">
+    <% dias.each do |dia| %>
+      <div class="agenda__dia">
+        <span class="agenda__dia-label"><%= dia[:label] %></span>
+        <div class="agenda__slots">
+          <% if dia[:slots].any? %>
+            <% dia[:slots].each do |slot| %>
+              <%= button_tag slot[:label], class: "agenda__slot", aria: { label: "Horário #{slot[:label]} de #{dia[:label]}", controls: horario_id } %>
+            <% end %>
+          <% else %>
+            <span class="agenda__slot agenda__slot--vazio">Sem vagas</span>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+  <% if tem_mais %>
+    <%= button_tag ver_mais_texto, type: "button", class: "btn btn--tertiary agenda__ver-mais", data: { action: "toggle-agenda", expanded: "false" }, aria: { expanded: "false", controls: horario_id } %>
+  <% end %>
+</section>

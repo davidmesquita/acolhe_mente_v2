@@ -1,0 +1,52 @@
+<%# Cartão profissional: avatar 78x78px, nome, CRP, abordagem, descrição, tags, "Ver perfil completo", agenda. %>
+<%
+  professional = local_assigns[:professional]
+  foto = professional[:foto] || "portrait-1.webp"
+  nome = professional[:nome] || "Profissional"
+  crp = professional[:crp] || "CRP 00/0000"
+  abordagem = professional[:abordagem] || ""
+  descricao = professional[:descricao] || ""
+  temas = professional[:temas] || []
+  preco = professional[:preco] || "R$ 150 / sessão"
+  horario_id = local_assigns[:horario_id] || "agenda-#{object_id}"
+  perfil_expandido = local_assigns[:perfil_expandido] || false
+  agenda_expandida = local_assigns[:agenda_expandida] || false
+%>
+<article class="cartao-profissional" id="<%= "cartao-#{object_id}" %>">
+  <div class="cartao-profissional__perfil">
+    <%= image_tag "media/#{foto}", alt: "Foto de #{nome}", class: "cartao-profissional__avatar" %>
+    <div class="cartao-profissional__info">
+      <h2 class="cartao-profissional__nome"><%= nome %></h2>
+      <p class="cartao-profissional__meta">Psicologia · <%= crp %></p>
+      <% if abordagem.present? %>
+        <p class="cartao-profissional__abordagem"><%= abordagem %></p>
+      <% end %>
+      <% if descricao.present? %>
+        <p class="cartao-profissional__descricao"><%= descricao %></p>
+      <% end %>
+      <% if temas.any? %>
+        <div class="cartao-profissional__tags">
+          <% temas.each do |tema| %>
+            <span class="tag"><%= tema %></span>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <% if perfil_expandido %>
+    <div class="cartao-profissional__sobre">
+      <hr class="divisor-leve">
+      <p><%= professional[:sobre] || "" %></p>
+    </div>
+  <% end %>
+
+  <div class="cartao-profissional__acoes">
+    <%= button_tag perfil_expandido ? "Ver menos" : "Ver perfil completo", type: "button", class: "btn btn--tertiary cartao-profissional__btn-perfil", data: { action: "toggle-perfil" } %>
+    <%= link_to "Ver mais dias e sobre #{nome}", professional_path(professional[:id] || nome.parameterize), class: "btn btn--outline cartao-profissional__btn-agenda", data: { turbo_frame: "_top" } %>
+  </div>
+
+  <% if agenda_expandida %>
+    <%= render "professionals/agenda_de_disponibilidade", professional: professional, preco: preco, horario_id: horario_id %>
+  <% end %>
+</article>

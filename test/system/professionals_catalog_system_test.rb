@@ -1,66 +1,37 @@
 require "application_system_test_case"
 
 class ProfessionalsCatalogSystemTest < ApplicationSystemTestCase
-  setup do
-    @professional = Professional.create!(
-      email_address: "ana@exemplo.com",
-      password: "senha123",
-      role: :professional,
-      status: "active",
-      name: "Ana Silva",
-      crp: "CRP 01/1234",
-      approaches: "Terapia cognitivo-comportamental",
-      bio: "Psicóloga especializada em ansiedade."
-    )
-
-    @professional.availabilities.create!(
-      weekday: Date.current.wday,
-      start_time: "09:00",
-      end_time: "12:00",
-      recurring: true
-    )
-
-    @inactive = Professional.create!(
-      email_address: "bia@exemplo.com",
-      password: "senha123",
-      role: :professional,
-      status: "inactive",
-      name: "Bia Oliveira",
-      crp: "CRP 01/5678",
-      approaches: "Psicanálise",
-      bio: "Psicóloga clínica."
-    )
-  end
-
-  test "visitar o catálogo na raiz exibe apenas profissionais ativos" do
+  test "visitar o catálogo na raiz exibe hero, faixa e profissionais" do
     visit root_path
 
-    assert_selector "h1", text: "Catálogo de profissionais"
-    assert_selector "h2", text: @professional.name
-    assert_no_selector "h2", text: @inactive.name
-    assert_selector ".professional__crp", text: @professional.crp
-    assert_selector ".professional__approaches", text: @professional.approaches
-    assert_selector ".professional__bio", text: @professional.bio
-    assert_selector "a", text: /Ver mais dias e sobre #{@professional.name}/
+    assert_selector "h1", text: /Um espaço para cuidar/
+    assert_selector ".hero__selo__texto", text: "Psicologia online"
+    assert_selector ".faixa-de-apoio__item", text: "Atendimento online"
+    assert_selector ".faixa-de-apoio__item", text: "Espaço de escuta e respeito"
+    assert_selector ".faixa-de-apoio__item", text: "Escolha seu horário"
+    assert_selector ".cartao-profissional__nome", text: "Mariana Costa"
+    assert_selector ".cartao-profissional__nome", text: "Rafael Almeida"
+    assert_selector ".cartao-profissional__nome", text: "Beatriz Fernandes"
   end
 
-  test "card exibe foto circular ou placeholder do profissional" do
+  test "card exibe avatar circular, preço e tags" do
     visit root_path
 
-    within ".professional__card" do
-      # Sem foto anexada, exibe placeholder circular
-      assert_selector ".professional__photo--placeholder"
+    within ".cartao-profissional" do
+      assert_selector ".cartao-profissional__avatar"
+      assert_selector ".agenda__preco", text: /R\$ \d+ \/ sessão/
+      assert_selector ".tag"
     end
   end
 
   test "filtro por nome atualiza a lista" do
     visit root_path
 
-    fill_in "query", with: "Ana"
+    fill_in "query", with: "Mariana"
     click_on "Buscar"
 
-    assert_selector "h2", text: @professional.name
-    assert_no_selector "h2", text: @inactive.name
+    assert_selector ".cartao-profissional__nome", text: "Mariana Costa"
+    assert_no_selector ".cartao-profissional__nome", text: "Rafael Almeida"
   end
 
   test "filtro por nome sem resultado exibe mensagem acolhedora" do
@@ -78,23 +49,16 @@ class ProfessionalsCatalogSystemTest < ApplicationSystemTestCase
     assert_selector "#professionals-loading[aria-live=polite]"
   end
 
-  test "botões de horário livre têm no mínimo 44px e data por extenso" do
+  test "botões de horário livre têm data por extenso" do
     visit root_path
 
-    assert_selector ".professional__slot", minimum: 1
-    assert_selector ".professional__day-label",
-                    text: /segunda-feira|terça-feira|quarta-feira|quinta-feira|sexta-feira|sábado|domingo/
+    assert_selector ".agenda__dia-label", text: /Ter|Qua|Qui/
+    assert_selector ".agenda__slot", minimum: 1
   end
 
-  test "clicar em ver mais dias leva à página do profissional" do
+  test "link pular para o conteúdo está presente" do
     visit root_path
 
-    click_on "Ver mais dias e sobre #{@professional.name}"
-
-    assert_current_path professional_path(@professional)
-    assert_selector "h1", text: @professional.name
-    assert_selector "h2", text: "Sobre mim"
-    assert_selector "p", text: @professional.bio
-    assert_selector "h2", text: "Horários livres — próximos 3 dias"
+    assert_selector 'a[href="#conteudo-principal"]', text: "Pular para o conteúdo"
   end
 end

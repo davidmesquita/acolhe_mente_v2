@@ -1,0 +1,27 @@
+<%# Busca por nome, tema ou abordagem; select "Todas as abordagens"; contador e "Limpar filtros". %>
+<%
+  query = local_assigns[:query] || ""
+  approach = local_assigns[:approach] || ""
+  total = local_assigns[:total] || 0
+%>
+<%= form_with url: professionals_path, method: :get, data: { turbo_frame: "professionals" }, class: "filtros-do-catalogo" do |form| %>
+  <div class="field" style="flex: 1; min-width: 220px;">
+    <label class="field__label" for="query">Buscar por nome, tema ou abordagem</label>
+    <%= form.text_field :query, value: query, placeholder: "Nome, tema ou abordagem", id: "query", class: "field__input", aria: { label: "Buscar por nome, tema ou abordagem" } %>
+  </div>
+  <div class="field" style="min-width: 200px;">
+    <label class="field__label" for="approach">Filtrar por abordagem</label>
+    <%= form.select :approach,
+      options_for_select([["Todas as abordagens", ""]] + ["Terapia Cognitivo-Comportamental", "Psicanálise", "Terapia Humanista", "Outra"].map { |a| [a, a] }, approach),
+      { include_hidden: false, id: "approach" },
+      class: "field__select",
+      aria: { label: "Filtrar por abordagem" }
+    %>
+  </div>
+  <div class="contador-resultados" role="status" aria-live="polite">
+    <%= pluralize(total, "profissional") %>
+  </div>
+  <% if query.present? || approach.present? %>
+    <button type="button" class="limpar-filtros" onclick="this.closest('form').requestSubmit()">Limpar filtros</button>
+  <% end %>
+<% end %>

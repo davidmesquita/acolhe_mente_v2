@@ -1,0 +1,24 @@
+<%# Hero com raio 26px, foto ocupando o bloco, degradê areia atrás do título. %>
+<%
+  imagem = local_assigns[:imagem] || "room.webp"
+%>
+<section class="hero">
+  <div class="hero__fundo" aria-hidden="true">
+    <%= image_tag "media/#{imagem}", alt: "", class: "hero__imagem" %>
+  </div>
+  <div class="hero__gradiente" aria-hidden="true"></div>
+  <div class="hero__conteudo">
+    <span class="hero__selo">
+      <%= tag.svg(xmlns: "http://www.w3.org/2000/svg", viewBox: "0 0 24 24", class: "hero__selo__icon", aria: { hidden: true }) do %>
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" fill="none" stroke="<%= "#49573A" %>" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M9 12l2 2 4-4" fill="none" stroke="<%= "#49573A" %>" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <% end %>
+      <span class="hero__selo__texto">Psicologia online</span>
+    </span>
+    <h1 class="hero__titulo">Um espaço para cuidar de você.<br><span class="hero__titulo__italico">da sua rotina.</span></h1>
+    <p class="hero__descricao">Encontre profissionais de psicologia e escolha um horário que combine com a sua rotina.</p>
+    <%= link_to "#encontre-seu-profissional", class: "btn btn--primary hero__cta" do %>
+      Encontrar meu horário <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/></svg>
+    <% end %>
+  </div>
+</section>
